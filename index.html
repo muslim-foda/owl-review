@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة الدرس الأول - OWL Components</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Cairo', sans-serif; background: #0f0f1a; color: #e0e0e0; line-height: 1.8; padding: 20px; }
+  .page { max-width: 900px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #7c3aed, #4f46e5); border-radius: 16px; padding: 40px; text-align: center; margin-bottom: 30px; }
+  .header h1 { font-size: 2.2em; font-weight: 900; color: white; margin-bottom: 8px; }
+  .header p { color: #c4b5fd; font-size: 1.1em; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 4px 16px; border-radius: 20px; font-size: 0.9em; margin-top: 10px; }
+  .section { background: #1a1a2e; border-radius: 12px; padding: 28px; margin-bottom: 24px; border-right: 4px solid #7c3aed; }
+  .section-title { font-size: 1.4em; font-weight: 700; color: #a78bfa; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section-title .icon { background: #7c3aed; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1em; }
+  .code-block { background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 20px; margin: 16px 0; font-family: 'Courier New', monospace; font-size: 0.92em; direction: ltr; text-align: left; overflow-x: auto; line-height: 1.6; }
+  .kw { color: #ff7b72; } .fn { color: #d2a8ff; } .str { color: #a5d6ff; } .cm { color: #6e7681; font-style: italic; } .cls { color: #ffa657; } .var { color: #79c0ff; } .tag { color: #7ee787; }
+  .explain-box { background: #16213e; border: 1px solid #1f4068; border-radius: 10px; padding: 18px; margin: 12px 0; }
+  .explain-box h4 { color: #60a5fa; font-size: 1.05em; margin-bottom: 8px; }
+  .explain-box p { color: #cbd5e1; font-size: 0.97em; }
+  .qa-item { background: #1e1e3a; border-radius: 10px; padding: 18px; margin: 12px 0; border-right: 3px solid #f59e0b; }
+  .qa-q { color: #fbbf24; font-weight: 700; margin-bottom: 8px; }
+  .qa-a { color: #d1d5db; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.93em; }
+  th { background: #7c3aed; color: white; padding: 12px 16px; text-align: right; }
+  td { padding: 11px 16px; border-bottom: 1px solid #2d2d4e; color: #d1d5db; }
+  tr:nth-child(even) td { background: #16162a; }
+  td:first-child { font-family: 'Courier New', monospace; color: #a78bfa; direction: ltr; text-align: left; }
+  .highlight { color: #fbbf24; font-weight: 700; }
+  .green { color: #4ade80; } .red { color: #f87171; } .blue { color: #60a5fa; }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .summary-card { background: #16162a; border-radius: 10px; padding: 16px; border-top: 3px solid #7c3aed; text-align: center; }
+  .summary-card .num { font-size: 2em; font-weight: 900; color: #a78bfa; }
+  .summary-card .label { color: #94a3b8; font-size: 0.9em; margin-top: 4px; }
+  .arrow-list { list-style: none; }
+  .arrow-list li { padding: 8px 0; color: #d1d5db; border-bottom: 1px solid #2d2d4e; }
+  .arrow-list li::before { content: "← "; color: #a78bfa; font-weight: 700; }
+  .mental-model { background: #0d1117; border: 2px dashed #4f46e5; border-radius: 12px; padding: 24px; text-align: center; margin: 16px 0; }
+  .mental-model .level { background: #1e1e3a; border-radius: 8px; padding: 12px; margin: 8px auto; max-width: 400px; color: #e2e8f0; font-size: 0.95em; }
+  .mental-model .arrow-down { color: #6366f1; font-size: 1.5em; margin: 4px 0; }
+  .footer { text-align: center; padding: 30px; color: #6b7280; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>📚 مراجعة الدرس الأول</h1>
+    <p>OWL Components في Odoo 19</p>
+    <span class="badge">Creating Your First Component</span>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">💻</div> الكود الكامل للدرس</div>
+    <p style="color:#94a3b8; margin-bottom:12px;">كل سطر هنشرحه بالتفصيل في هذه المراجعة</p>
+    <div class="code-block">
+<span class="cm">/** @odoo-module */</span>
+<span class="kw">import</span> { <span class="fn">Component</span>, <span class="fn">mount</span>, <span class="fn">xml</span>, <span class="fn">whenReady</span> } <span class="kw">from</span> <span class="str">"@odoo/owl"</span>;
+
+<span class="kw">class</span> <span class="cls">MyComponent</span> <span class="kw">extends</span> <span class="cls">Component</span> {
+    <span class="kw">static</span> <span class="var">template</span> = <span class="fn">xml</span><span class="str">`
+        &lt;div class="bg-info text-white text-center p-3"&gt;
+            &lt;b&gt; Welcome To Odoo &lt;/b&gt;
+        &lt;/div&gt;
+    `</span>;
+}
+
+<span class="fn">whenReady</span>().<span class="fn">then</span>(() => {
+    <span class="fn">mount</span>(<span class="cls">MyComponent</span>, <span class="var">document</span>.<span class="var">body</span>);
+});
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">1️⃣</div> السطر الأول: <code style="color:#fbbf24">/** @odoo-module */</code></div>
+    <div class="explain-box">
+      <h4>🤔 ما هو؟</h4>
+      <p>ده تعليق خاص (comment) بيخلي Odoo يعرف إن الملف ده JavaScript حديث بيستخدم نظام <span class="highlight">ES Modules</span></p>
+    </div>
+    <div class="explain-box">
+      <h4>📖 الفكرة ببساطة</h4>
+      <p>في JavaScript في طريقتين لكتابة الكود:<br>
+        <span class="red">❌ الطريقة القديمة:</span> كل الكود في ملف واحد ضخم<br>
+        <span class="green">✅ الطريقة الحديثة (Modules):</span> كل ملف مستقل ويقدر يستورد من ملفات تانية<br><br>
+        <code style="color:#a78bfa">/** @odoo-module */</code> بيقول لـ Odoo "استخدم الطريقة الحديثة مع الملف ده"</p>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">❓ هيحصل إيه لو نسيته؟</div>
+      <div class="qa-a">الـ import مش هتشتغل وهتجيب error</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">2️⃣</div> Import - استيراد الأدوات</div>
+    <div class="code-block">
+<span class="kw">import</span> { <span class="fn">Component</span>, <span class="fn">mount</span>, <span class="fn">xml</span>, <span class="fn">whenReady</span> } <span class="kw">from</span> <span class="str">"@odoo/owl"</span>;
+    </div>
+    <div class="explain-box">
+      <h4>🛠️ تخيل إنك في مطبخ</h4>
+      <p><code style="color:#a78bfa">@odoo/owl</code> هو الـ "مخزن"<br>الـ import بيقول: <span class="highlight">"أنا محتاج 4 أدوات من المخزن ده"</span></p>
+    </div>
+    <table>
+      <tr><th>الأداة</th><th>وظيفتها</th><th>مثال من الحياة</th></tr>
+      <tr><td>Component</td><td>الأساس اللي بيبني عليه كل مكون</td><td>زي أساس المبنى</td></tr>
+      <tr><td>mount</td><td>يوضع المكون على الصفحة</td><td>زي "تعليق اللوحة على الحيط"</td></tr>
+      <tr><td>xml</td><td>يكتب HTML جوه JavaScript</td><td>زي "إطار اللوحة"</td></tr>
+      <tr><td>whenReady</td><td>ينتظر لحد ما كل حاجة تتحمل</td><td>زي "استنى الأوضة تتجهز"</td></tr>
+    </table>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">3️⃣</div> Class و extends Component</div>
+    <div class="code-block">
+<span class="kw">class</span> <span class="cls">MyComponent</span> <span class="kw">extends</span> <span class="cls">Component</span> { ... }
+    </div>
+    <div class="explain-box">
+      <h4>🏗️ class = "تصميم" أو "قالب"</h4>
+      <p>الـ <code style="color:#a78bfa">class</code> مش بيعمل حاجة بنفسه، هو بس بيحدد <span class="highlight">شكل وطريقة عمل</span> المكون. فكر فيه كأنه "وصفة الطبخ".</p>
+    </div>
+    <div class="explain-box">
+      <h4>🧬 extends = "وراثة"</h4>
+      <p><code style="color:#a78bfa">extends Component</code> معناها MyComponent بياخد كل خصائص وقدرات Component الأصلي.<br>زي إنك بتبني على أساس موجود بدل ما تبني من الصفر.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">4️⃣</div> static template و xml</div>
+    <div class="code-block">
+<span class="kw">static</span> <span class="var">template</span> = <span class="fn">xml</span><span class="str">&lt;div&gt;...&lt;/div&gt;</span>;
+    </div>
+    <div class="explain-box">
+      <h4>🔷 static معناها إيه؟</h4>
+      <p><span class="highlight">static</span> معناها إن الـ template <strong>مشترك</strong> بين كل الـ instances.<br>
+        <span class="red">❌ بدون static:</span> 100 نسخة من الـ template في الذاكرة<br>
+        <span class="green">✅ مع static:</span> نسخة واحدة بس مشتركة</p>
+    </div>
+    <div class="explain-box">
+      <h4>🔷 xml معناها إيه؟</h4>
+      <p><code style="color:#a78bfa">xml</code> هي دالة بتاخد نص HTML وبتحوله لـ template يفهمه OWL.<br>الـ backtick (<code style="color:#fbbf24">`</code>) بيسمحلك تكتب HTML على أكتر من سطر جوه JavaScript.</p>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">❓ ليه مش بنكتب HTML مباشرة بدون xml؟</div>
+      <div class="qa-a">لأن JavaScript مش بيفهم HTML مباشرة. الـ <code style="color:#a78bfa">xml</code> بتعمل "ترجمة" للـ OWL.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">5️⃣</div> 🌐 ما هو document؟</div>
+    <div class="explain-box">
+      <h4>📄 document = تمثيل الصفحة في JavaScript</h4>
+      <p>لما المتصفح يفتح أي صفحة HTML، بيحول الصفحة دي لـ <span class="highlight">object اسمه document</span><br>من خلاله تقدر تلاقي أي عنصر وتعدل عليه.</p>
+    </div>
+    <div class="mental-model">
+      <p style="color:#94a3b8; margin-bottom:12px; font-size:0.9em;">🏠 تصور الصفحة كأنها مبنى</p>
+      <div class="level">🌐 <strong>document</strong> = المبنى كله</div>
+      <div class="arrow-down">↓</div>
+      <div class="level">🏠 <strong>document.body</strong> = الطابق الرئيسي</div>
+      <div class="arrow-down">↓</div>
+      <div class="level">🪑 <strong>document.head</strong> = خزانة الأدوات (CSS, JS)</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">6️⃣</div> 📦 ما هو document.body؟</div>
+    <div class="explain-box">
+      <h4>🎯 document.body = المحتوى المرئي للصفحة</h4>
+      <p>كل حاجة المستخدم بيشوفها موجودة جوه الـ <code style="color:#a78bfa">&lt;body&gt;</code></p>
+    </div>
+    <div class="explain-box">
+      <h4>⚠️ ليه الشريط بيظهر فوق الصفحة؟</h4>
+      <p>لما بتعمل <code style="color:#a78bfa">mount(MyComponent, document.body)</code> بتقول لـ OWL: <span class="highlight">"حط الـ component ده جوه الـ body كله"</span> فبيظهر فوق كل حاجة!</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">7️⃣</div> 🔧 mount() - شرح عميق</div>
+    <div class="code-block">
+<span class="fn">mount</span>(<span class="cls">MyComponent</span>, <span class="var">document</span>.<span class="var">body</span>);
+    </div>
+    <div class="explain-box">
+      <h4>📌 mount بياخد اتنين حاجة</h4>
+      <p><span class="highlight">1.</span> <strong>إيه</strong> اللي هيتوضع = <code style="color:#ffa657">MyComponent</code><br>
+        <span class="highlight">2.</span> <strong>فين</strong> هيتوضع = <code style="color:#79c0ff">document.body</code></p>
+    </div>
+    <div class="mental-model">
+      <div class="level">🎨 <strong>MyComponent</strong> = اللوحة نفسها</div>
+      <div class="arrow-down">+</div>
+      <div class="level">🧱 <strong>document.body</strong> = الحيطة اللي هتتعلق عليها</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="border: 2px solid #7c3aed;">✅ <strong>mount()</strong> = فعل التعليق</div>
+    </div>
+    <div class="explain-box">
+      <h4>🔄 إيه اللي بيحصل جوه mount؟</h4>
+      <p>1️⃣ OWL بياخد الـ class ويعمل منه instance<br>
+        2️⃣ بيشغل الـ template ويحول الـ HTML لعناصر حقيقية<br>
+        3️⃣ بيحط العناصر دي جوه الـ document.body<br>
+        4️⃣ المستخدم بيشوف النتيجة على الشاشة</p>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">❓ ليه بنكتب MyComponent مش new MyComponent()؟</div>
+      <div class="qa-a">لأن mount بنفسه بيعمل الـ new جوا. لو حطيت new قبله هيتعمل مرتين وهيجيب error.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">8️⃣</div> ⏰ whenReady().then()</div>
+    <div class="code-block">
+<span class="fn">whenReady</span>().<span class="fn">then</span>(() => {
+    <span class="fn">mount</span>(<span class="cls">MyComponent</span>, <span class="var">document</span>.<span class="var">body</span>);
+});
+    </div>
+    <div class="explain-box">
+      <h4>🤔 ليه محتاجين whenReady؟</h4>
+      <p>المتصفح بيشغّل الـ JavaScript بسرعة كبيرة.<br>
+        <span class="red">⚠️ المشكلة:</span> ممكن الـ JavaScript يشتغل <strong>قبل</strong> ما الـ HTML يتحمل كامل!<br>
+        لو mount اشتغل والـ document.body لسا مش موجود = <span class="red">Error</span></p>
+    </div>
+    <div class="mental-model">
+      <div class="level">🏨 الصفحة لازم تكون جاهزة الأول</div>
+      <div class="arrow-down">↓</div>
+      <div class="level">⏰ <strong>whenReady()</strong> = "استنى لحد ما كل حاجة تتحمل"</div>
+      <div class="arrow-down">↓</div>
+      <div class="level">✅ <strong>then()</strong> = "بعدين نفذ اللي جوا"</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">❓ إيه الفرق بين whenReady وـ DOMContentLoaded؟</div>
+      <div class="qa-a">النتيجة نفسها تقريباً، لكن whenReady مخصوصة لـ OWL وبتتأكد إن مكتبة OWL نفسها كمان جاهزة.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">9️⃣</div> ➡️ Arrow Function () => {}</div>
+    <div class="code-block">
+<span class="cm">// الطريقة القديمة</span>
+<span class="fn">whenReady</span>().<span class="fn">then</span>(<span class="kw">function</span>() {
+    <span class="fn">mount</span>(<span class="cls">MyComponent</span>, <span class="var">document</span>.<span class="var">body</span>);
+});
+
+<span class="cm">// Arrow Function (أقصر)</span>
+<span class="fn">whenReady</span>().<span class="fn">then</span>(() => {
+    <span class="fn">mount</span>(<span class="cls">MyComponent</span>, <span class="var">document</span>.<span class="var">body</span>);
+});
+    </div>
+    <div class="explain-box">
+      <p>النتيجة <span class="highlight">واحدة تماماً</span>. Arrow Function بس أقصر وأوضح.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">🔟</div> 🎨 Bootstrap Classes</div>
+    <div class="code-block">
+<span class="tag">&lt;div</span> <span class="var">class</span>=<span class="str">"bg-info text-white text-center p-3"</span><span class="tag">&gt;</span>
+    </div>
+    <table>
+      <tr><th>الـ Class</th><th>معناها</th><th>CSS المكافئ</th></tr>
+      <tr><td>bg-info</td><td>خلفية سماوية</td><td>background-color: #0dcaf0</td></tr>
+      <tr><td>text-white</td><td>نص أبيض</td><td>color: white</td></tr>
+      <tr><td>text-center</td><td>توسيط النص</td><td>text-align: center</td></tr>
+      <tr><td>p-3</td><td>padding من كل الاتجاهات</td><td>padding: 1rem</td></tr>
+    </table>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">🗺️</div> رحلة الكود من البداية للنهاية</div>
+    <div class="mental-model">
+      <div class="level" style="background:#1a1a3e">1️⃣ Odoo بيشغّل الـ JavaScript</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="background:#1a1a3e">2️⃣ @odoo-module بيفعّل نظام الـ Modules</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="background:#1a1a3e">3️⃣ import بيجيب الأدوات من OWL</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="background:#1a1a3e">4️⃣ class MyComponent بيعرّف شكل المكون</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="background:#1a1a3e">5️⃣ whenReady() بيستنى الصفحة تتحمل</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="background:#1a1a3e">6️⃣ mount() بيركّب المكون على الصفحة</div>
+      <div class="arrow-down">↓</div>
+      <div class="level" style="background:#2d1a4e; border: 2px solid #7c3aed">✅ المستخدم بيشوف الشريط على الشاشة! 🎉</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">✅</div> اختبر نفسك</div>
+    <div class="qa-item"><div class="qa-q">1. ليه بنكتب /** @odoo-module */ في أول كل ملف؟</div><div class="qa-a">عشان Odoo يعرف إن الملف ده بيستخدم ES Modules ويفعّل الـ import/export.</div></div>
+    <div class="qa-item"><div class="qa-q">2. إيه الفرق بين Component و mount؟</div><div class="qa-a">Component هو الأساس اللي بيرثوا منه المكونات. mount هو اللي بيحط المكون على الصفحة الفعلية.</div></div>
+    <div class="qa-item"><div class="qa-q">3. ليه بنستخدم whenReady قبل mount؟</div><div class="qa-a">عشان نتأكد إن الصفحة اتحملت كامل قبل ما نحاول نضيف عناصر عليها.</div></div>
+    <div class="qa-item"><div class="qa-q">4. إيه معنى static template؟</div><div class="qa-a">معناه إن الـ template مشترك بين كل الـ instances ومش بيتعمل نسخة جديدة منه كل مرة.</div></div>
+    <div class="qa-item"><div class="qa-q">5. لو مكنتش كتبت extends Component إيه اللي هيحصل؟</div><div class="qa-a">OWL مش هيعرف المكون ده ومش هيتعامل معاه كـ OWL Component، وهيجيب error.</div></div>
+    <div class="qa-item"><div class="qa-q">6. ليه الشريط بيظهر فوق كل حاجة في Odoo؟</div><div class="qa-a">لأن mount بيحطه في document.body اللي هو أساس الصفحة كلها، فبيظهر فوق باقي المحتوى.</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><div class="icon">📊</div> ملخص ما تعلمناه</div>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="num">4</div><div class="label">دوال مستوردة من OWL</div></div>
+      <div class="summary-card"><div class="num">1</div><div class="label">Component كامل</div></div>
+      <div class="summary-card"><div class="num">3</div><div class="label">مفاهيم JavaScript جديدة</div></div>
+      <div class="summary-card"><div class="num">4</div><div class="label">Bootstrap Classes</div></div>
+    </div>
+    <ul class="arrow-list" style="margin-top:16px">
+      <li>كل Component في OWL لازم يرث من Component الأساسي</li>
+      <li>الـ template بيتكتب بـ xml داخل backticks</li>
+      <li>document.body هو الصفحة المرئية كلها</li>
+      <li>mount بياخد المكون ويركبه في مكان محدد</li>
+      <li>whenReady بيضمن إن كل حاجة جاهزة قبل التنفيذ</li>
+    </ul>
+  </div>
+  <div class="section" style="border-right-color: #f59e0b;">
+    <div class="section-title" style="color:#fbbf24"><div class="icon" style="background:#d97706">⏭️</div> في الدرس القادم</div>
+    <div class="explain-box">
+      <h4 style="color:#fbbf24">Managing User Actions</h4>
+      <p>هنتعلم إزاي نضيف تفاعل مع المستخدم:<br>
+        ✦ إضافة زر حذف للـ component<br>
+        ✦ استخدام <code style="color:#a78bfa">t-on-click</code> للاستماع للضغط<br>
+        ✦ كتابة دالة <code style="color:#a78bfa">onRemove(ev)</code><br>
+        ✦ التعامل مع Events في OWL</p>
+    </div>
+  </div>
+  <div class="footer">
+    <p>📺 قناة Odoo Dev لتعلم OWL بالعربي | الدرس الأول</p>
+  </div>
+</div>
+</body>
+</html>
